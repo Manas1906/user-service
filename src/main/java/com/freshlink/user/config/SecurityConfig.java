@@ -1,6 +1,6 @@
 package com.freshlink.user.config;
 
-import com.freshlink.user.security.JwtRequestFilter;
+import com.freshlink.user.security.JwtAuthFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,9 +10,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
-    private final JwtRequestFilter jwtFilter;
+    private final JwtAuthFilter jwtFilter;
 
-    public SecurityConfig(JwtRequestFilter jwtFilter) {
+    public SecurityConfig(JwtAuthFilter jwtFilter) {
         this.jwtFilter = jwtFilter;
     }
 

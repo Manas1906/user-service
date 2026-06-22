@@ -17,13 +17,13 @@ public class ProfileController {
 
     @GetMapping("/me")
     public UserProfile me(Authentication auth) {
-        Long authId = Long.parseLong(auth.getName());
-        return service.getProfile(authId);
+        Long userId = Long.parseLong(auth.getName());
+        return service.getProfile(userId);
     }
 
     @PutMapping("/me")
     public UserProfile update(@RequestBody UserProfile data, Authentication auth) {
-        Long authId = Long.parseLong(auth.getName());
-        return service.update(authId, data);
+        Long userId = Long.parseLong(auth.getName());
+        return service.update(userId, data);
     }
 }
